@@ -158,6 +158,13 @@ async function submitOrder() {
   if (order.phone.replace(/\D/g, '').length !== 12) {
     cstatus('Введіть коректний номер телефону (9 цифр після +380).', 'error'); return;
   }
+  // type="email" браузер перевіряє лише при справжній відправці форми, а в нас
+  // кнопка викликає submitOrder() напряму — тож перевіряємо самі. Інакше
+  // замовлення оплачується, а лист-підтвердження нікуди не йде.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(order.email)) {
+    cstatus('Перевірте email — здається, у ньому помилка.', 'error');
+    $('fEmail')?.focus(); return;
+  }
   if (!order.items.length) { cstatus('Кошик порожній.', 'error'); return; }
   const agree = $('agreeTerms');
   if (agree && !agree.checked) { cstatus('Підтвердіть згоду з офертою та політикою.', 'error'); return; }

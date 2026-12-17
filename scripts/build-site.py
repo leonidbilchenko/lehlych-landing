@@ -51,7 +51,7 @@ def badges_html(p):
     for b in badges:
         # Бейдж акції показує саму знижку, а не слово «Акція»: покупцю
         # відразу видно розмір, і не треба порівнювати дві ціни очима.
-        label = f"-{pct}%" if (b == "Акція" and pct) else b
+        label = f"Акція -{pct}%" if (b == "Акція" and pct) else b
         chips += f'<span class="badge badge-{BADGE_CLASS.get(b, "def")}">{esc(label)}</span>'
     return f'<div class="badges">{chips}</div>'
 

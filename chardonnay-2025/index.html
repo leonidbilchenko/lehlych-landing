@@ -46,7 +46,7 @@
 
       <div class="product-gallery" id="productGallery" data-idx="0">
         <div class="gallery-main">
-          <div class="badges"><span class="badge badge-def">Розпродано</span></div>
+          <div class="badges"><span class="badge badge-ending">Закінчується</span></div>
           <img src="/images/products/chardonnay-2025/transparent.png" alt="Chardonnay" class="product-photo" id="galleryMainImg">
           <button class="gallery-nav prev" type="button" onclick="galleryNav(-1)" aria-label="Попереднє">‹</button><button class="gallery-nav next" type="button" onclick="galleryNav(1)" aria-label="Наступне">›</button>
         </div>
@@ -57,12 +57,12 @@
         <h1 class="product-name">Chardonnay</h1>
         <p class="product-subtitle">Сухе біле вино · 2025</p>
 
-        <p class="product-price">849 грн</p>
+        <p class="product-price">1199 грн</p>
 
-        <p class="product-stock out">Немає в наявності</p>
-        
+        <p class="product-stock in">Є в наявності</p>
+        <p class="product-scarcity">🔥 Залишилось мало — встигніть замовити</p>
 
-        <button class="add-cart-btn out" disabled>Немає в наявності</button>
+        <div class="product-buy"><div class="qty-ctrl"><button class="qty-btn" onclick="pqty(-1)">−</button><input class="qty-input" id="pQty" type="number" value="1" min="1" max="99"><button class="qty-btn" onclick="pqty(1)">+</button></div><button class="add-cart-btn" onclick="addToCart('chardonnay-2025', document.getElementById('pQty').value)">Додати в кошик</button></div>
 
         <p class="buy-trust">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -115,7 +115,7 @@
       <article class="wine-card">
         <a href="/sauvignon-blanc-2025/" class="wine-card-link">
           <div class="bottle-wrap">
-            <div class="badges"><span class="badge badge-somm">Вибір сомельє</span><span class="badge badge-sale">-10%</span></div>
+            <div class="badges"><span class="badge badge-somm">Вибір сомельє</span><span class="badge badge-sale">Акція -10%</span></div>
             <img src="/images/products/sauvignon-blanc-2025/transparent.png" alt="Sauvignon Blanc" class="bottle-img">
           </div>
           <div class="wine-info">
@@ -129,7 +129,7 @@
       <article class="wine-card">
         <a href="/pinot-noir-2025/" class="wine-card-link">
           <div class="bottle-wrap">
-            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">-10%</span></div>
+            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">Акція -10%</span></div>
             <img src="/images/products/pinot-noir-2025/transparent.png" alt="Pinot Noir" class="bottle-img">
           </div>
           <div class="wine-info">
@@ -143,7 +143,7 @@
       <article class="wine-card">
         <a href="/merlot-oak-aged-2025/" class="wine-card-link">
           <div class="bottle-wrap">
-            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">-10%</span></div>
+            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">Акція -10%</span></div>
             <img src="/images/products/merlot-oak-aged-2025/transparent.png" alt="Merlot Oak-Aged" class="bottle-img">
           </div>
           <div class="wine-info">
@@ -157,7 +157,7 @@
       <article class="wine-card">
         <a href="/pinot-noir-oak-aged-2025/" class="wine-card-link">
           <div class="bottle-wrap">
-            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">-10%</span></div>
+            <div class="badges"><span class="badge badge-new">Новинка</span><span class="badge badge-sale">Акція -10%</span></div>
             <img src="/images/products/pinot-noir-oak-aged-2025/transparent.png" alt="Pinot Noir Oak-Aged" class="bottle-img">
           </div>
           <div class="wine-info">
@@ -289,7 +289,7 @@
     </div>
   </footer>
 
-  <script src="../products.js?v=a34deed8"></script>
+  <script src="../products.js?v=e353d048"></script>
   <script src="../script.js?v=e9194a40"></script>
 </body>
 </html>

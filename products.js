@@ -56,9 +56,9 @@ window.PRODUCTS = [
   {
     "slug": "chardonnay-2025",
     "name": "Chardonnay",
-    "price": 849,
+    "price": 1199,
     "photo": "/images/products/chardonnay-2025/transparent.png",
-    "inStock": false,
+    "inStock": true,
     "liqpayId": 27639556,
     "type": "Сухе біле вино"
   }

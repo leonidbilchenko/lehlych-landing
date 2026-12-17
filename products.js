@@ -2,7 +2,7 @@ window.PRODUCTS = [
   {
     "slug": "sauvignon-blanc-2025",
     "name": "Sauvignon Blanc",
-    "price": 649,
+    "price": 584,
     "photo": "/images/products/sauvignon-blanc-2025/transparent.png",
     "inStock": true,
     "liqpayId": 27639485,
@@ -11,7 +11,7 @@ window.PRODUCTS = [
   {
     "slug": "pinot-noir-2025",
     "name": "Pinot Noir",
-    "price": 849,
+    "price": 764,
     "photo": "/images/products/pinot-noir-2025/transparent.png",
     "inStock": true,
     "liqpayId": 29282268,
@@ -20,7 +20,7 @@ window.PRODUCTS = [
   {
     "slug": "merlot-oak-aged-2025",
     "name": "Merlot Oak-Aged",
-    "price": 989,
+    "price": 890,
     "photo": "/images/products/merlot-oak-aged-2025/transparent.png",
     "inStock": true,
     "liqpayId": 29282277,
@@ -29,7 +29,7 @@ window.PRODUCTS = [
   {
     "slug": "pinot-noir-oak-aged-2025",
     "name": "Pinot Noir Oak-Aged",
-    "price": 989,
+    "price": 890,
     "photo": "/images/products/pinot-noir-oak-aged-2025/transparent.png",
     "inStock": true,
     "liqpayId": 29282274,

@@ -34,13 +34,25 @@ def esc(s):
     return htmllib.escape(str(s or ""))
 
 
-def badges_html(badges):
+def sale_percent(p):
+    """Скільки відсотків знижки, цілим числом. None — якщо акції немає."""
+    old, now = p.get("price"), p.get("salePrice")
+    if not (p.get("onSale") and now and old and old > now):
+        return None
+    return round((old - now) * 100 / old)
+
+
+def badges_html(p):
+    badges = p.get("badges")
     if not badges:
         return ""
-    chips = "".join(
-        f'<span class="badge badge-{BADGE_CLASS.get(b, "def")}">{esc(b)}</span>'
-        for b in badges
-    )
+    pct = sale_percent(p)
+    chips = ""
+    for b in badges:
+        # Бейдж акції показує саму знижку, а не слово «Акція»: покупцю
+        # відразу видно розмір, і не треба порівнювати дві ціни очима.
+        label = f"-{pct}%" if (b == "Акція" and pct) else b
+        chips += f'<span class="badge badge-{BADGE_CLASS.get(b, "def")}">{esc(label)}</span>'
     return f'<div class="badges">{chips}</div>'
 
 
@@ -60,7 +72,7 @@ def catalog_card(p, href_prefix=""):
     return f'''      <article class="wine-card">
         <a href="{href_prefix}{p["slug"]}/" class="wine-card-link">
           <div class="bottle-wrap">
-            {badges_html(p.get("badges"))}
+            {badges_html(p)}
             <img src="/{esc(p["photo"])}" alt="{esc(p["name"])}" class="bottle-img{" flat" if p.get("photoFlat") else ""}">
           </div>
           <div class="wine-info">
@@ -107,7 +119,7 @@ def gallery_html(p):
     if not imgs:
         imgs = [p.get("photoWhite") or ""]
 
-    badges = badges_html(p.get("badges"))
+    badges = badges_html(p)
     main_src = "/" + esc(imgs[0])
 
     if len(imgs) > 1:
@@ -183,7 +195,7 @@ def build_product_page(p, footer):
         "{{NAME}}": name,
         "{{SUBTITLE}}": subtitle,
         "{{GALLERY}}": gallery_html(p),
-        "{{BADGES}}": badges_html(p.get("badges")),
+        "{{BADGES}}": badges_html(p),
         "{{PRICE_BLOCK}}": price_block,
         "{{STOCK_CLASS}}": stock_class,
         "{{STOCK_LABEL}}": stock_label,

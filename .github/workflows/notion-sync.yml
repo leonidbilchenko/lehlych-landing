@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 * * * *'        # щогодини
   workflow_dispatch:            # кнопка "Run workflow" — оновити вручну
+  repository_dispatch:          # виклик ззовні: Apps Script після оплати
+    types: [sale]
 
 permissions:
   contents: write

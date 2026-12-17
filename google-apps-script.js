@@ -141,7 +141,9 @@ function liqpayCallback(data, signature) {
       // показується в жодній денній розбивці.
       try { recordSale(new Date(), parseItems(found.row[8])); } catch (err) { /* ігноруємо */ }
       // лічильник «Залишилось пляшок» на сайті
-      try { notionDecStock(parseItems(found.row[8])); } catch (err) { /* ігноруємо */ }
+      try {
+        if (notionDecStock(parseItems(found.row[8]))) rebuildSite();
+      } catch (err) { /* ігноруємо */ }
     }
     if (!already) {
       // Notion (best-effort)
@@ -254,8 +256,9 @@ var NOTION_ASSORTMENT_DB = '379dec54c7e68022a9eee2b687a05d99';
 // заповнене — для решти лічильника немає і рахувати нічого. Коли залишок
 // доходить до нуля, вино само стає «Немає в наявності»: інакше його
 // купуватимуть далі, поки хтось не гляне в таблицю.
-// Сайт побачить нову цифру після чергової синхронізації, тобто до години.
+// Після зміни викликаємо rebuildSite() — сайт перезбирається за хвилину.
 function notionDecStock(items) {
+  let changed = false;
   (items || []).forEach(function (it) {
     try {
       const res = notionFetch('/databases/' + NOTION_ASSORTMENT_DB + '/query', 'post', {
@@ -270,8 +273,41 @@ function notionDecStock(items) {
       const props = { 'Залишилось пляшок': { number: now } };
       if (now === 0) props['Статус на сайті'] = { select: { name: 'Немає в наявності' } };
       notionUpdate(page.id, props);
+      changed = true;
     } catch (err) { /* одна позиція не вдалась — решта має відпрацювати */ }
   });
+  return changed;
+}
+
+// Просить GitHub перезібрати сайт зараз, не чекаючи щогодинної синхронізації.
+// Статичні сторінки тримають цифру залишку всередині HTML, тож поки сайт не
+// перезібрано, відвідувач бачить стару. Смикаємо лише коли залишок реально
+// змінився: у більшості вин лічильника немає і перезбирати нічого.
+function rebuildSite() {
+  const token = P('GITHUB_TOKEN');
+  if (!token) return;
+  UrlFetchApp.fetch('https://api.github.com/repos/leonidbilchenko/lehlych-landing/dispatches', {
+    method: 'post', contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+    payload: JSON.stringify({ event_type: 'sale' }),
+    muteHttpExceptions: true,
+  });
+}
+
+// Перевірка руками: запускає перезбірку сайту просто зараз.
+// Через хвилину в GitHub → Actions має з'явитись новий запуск.
+function testRebuild() {
+  if (!P('GITHUB_TOKEN')) { Logger.log('❌ GITHUB_TOKEN не заданий у властивостях скрипта.'); return; }
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/leonidbilchenko/lehlych-landing/dispatches', {
+    method: 'post', contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + P('GITHUB_TOKEN'), Accept: 'application/vnd.github+json' },
+    payload: JSON.stringify({ event_type: 'sale' }),
+    muteHttpExceptions: true,
+  });
+  const code = res.getResponseCode();
+  Logger.log(code === 204
+    ? '✅ Перезбірку запущено. Подивись GitHub → Actions.'
+    : '❌ GitHub відповів ' + code + ': ' + res.getContentText());
 }
 
 // Перевірка руками: читає залишок, нічого не змінює. Якщо тут помилка

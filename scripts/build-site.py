@@ -42,16 +42,42 @@ def sale_percent(p):
     return round((old - now) * 100 / old)
 
 
+def bottles_word(n):
+    """«пляшка / пляшки / пляшок» за українським правилом відмінювання."""
+    tens = n % 100
+    if 11 <= tens <= 14:
+        return "пляшок"
+    last = n % 10
+    if last == 1:
+        return "пляшка"
+    if 2 <= last <= 4:
+        return "пляшки"
+    return "пляшок"
+
+
+def bottles_left(p):
+    """Скільки пляшок лишилось — лише поки вино в наявності."""
+    n = p.get("bottlesLeft")
+    return int(n) if (n and p.get("inStock")) else None
+
+
 def badges_html(p):
     badges = p.get("badges")
     if not badges:
         return ""
     pct = sale_percent(p)
+    left = bottles_left(p)
     chips = ""
     for b in badges:
         # Бейдж акції показує саму знижку, а не слово «Акція»: покупцю
         # відразу видно розмір, і не треба порівнювати дві ціни очима.
-        label = f"Акція -{pct}%" if (b == "Акція" and pct) else b
+        label = b
+        if b == "Акція" and pct:
+            label = f"Акція -{pct}%"
+        # Точна кількість тисне сильніше за слово «Закінчується», тож коли
+        # залишок відомий — показуємо його замість слова.
+        elif b == "Закінчується" and left:
+            label = f"Залишилось {left} {bottles_word(left)}"
         chips += f'<span class="badge badge-{BADGE_CLASS.get(b, "def")}">{esc(label)}</span>'
     return f'<div class="badges">{chips}</div>'
 
@@ -83,6 +109,15 @@ def catalog_card(p, href_prefix=""):
         </a>
         <div class="wine-card-actions">{buy}</div>
       </article>'''
+
+
+def scarcity_html(p):
+    if not (p["inStock"] and "Закінчується" in (p.get("badges") or [])):
+        return ""
+    left = bottles_left(p)
+    text = (f"Залишилось {left} {bottles_word(left)} — встигніть замовити"
+            if left else "Залишилось мало — встигніть замовити")
+    return f'<p class="product-scarcity">🔥 {text}</p>'
 
 
 def spec_row(label, value):
@@ -199,10 +234,7 @@ def build_product_page(p, footer):
         "{{PRICE_BLOCK}}": price_block,
         "{{STOCK_CLASS}}": stock_class,
         "{{STOCK_LABEL}}": stock_label,
-        "{{SCARCITY}}": (
-            '<p class="product-scarcity">🔥 Залишилось мало — встигніть замовити</p>'
-            if (in_stock and "Закінчується" in (p.get("badges") or [])) else ""
-        ),
+        "{{SCARCITY}}": scarcity_html(p),
         "{{BUY_BLOCK}}": buy_block,
         "{{SPECS}}": specs,
         "{{DESCRIPTION}}": desc,

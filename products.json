@@ -23,6 +23,7 @@
       "Вибір сомельє",
       "Акція"
     ],
+    "bottlesLeft": null,
     "sku": 18002,
     "liqpayId": 27639485,
     "barcode": 4820304180026,
@@ -61,6 +62,7 @@
       "Новинка",
       "Акція"
     ],
+    "bottlesLeft": null,
     "sku": 18007,
     "liqpayId": 29282268,
     "barcode": 4820304180071,
@@ -95,6 +97,7 @@
       "Новинка",
       "Акція"
     ],
+    "bottlesLeft": null,
     "sku": 18005,
     "liqpayId": 29282277,
     "barcode": 4820304180057,
@@ -129,6 +132,7 @@
       "Новинка",
       "Акція"
     ],
+    "bottlesLeft": null,
     "sku": 18006,
     "liqpayId": 29282274,
     "barcode": 4820304180064,
@@ -162,6 +166,7 @@
     "badges": [
       "Розпродано"
     ],
+    "bottlesLeft": null,
     "sku": 18003,
     "liqpayId": 27639525,
     "barcode": 4820304180033,
@@ -199,6 +204,7 @@
     "badges": [
       "Розпродано"
     ],
+    "bottlesLeft": null,
     "sku": 18004,
     "liqpayId": 27639472,
     "barcode": 4820304180040,
@@ -236,6 +242,7 @@
     "badges": [
       "Закінчується"
     ],
+    "bottlesLeft": 20,
     "sku": 18001,
     "liqpayId": 27639556,
     "barcode": 4820304180019,

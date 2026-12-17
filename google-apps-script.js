@@ -140,6 +140,8 @@ function liqpayCallback(data, signature) {
       // день — інакше він потрапляє в день, звіт за який уже пішов, і не
       // показується в жодній денній розбивці.
       try { recordSale(new Date(), parseItems(found.row[8])); } catch (err) { /* ігноруємо */ }
+      // лічильник «Залишилось пляшок» на сайті
+      try { notionDecStock(parseItems(found.row[8])); } catch (err) { /* ігноруємо */ }
     }
     if (!already) {
       // Notion (best-effort)
@@ -242,6 +244,47 @@ function notionFindOrder(orderNum) {
 }
 function notionUpdate(pageId, properties) {
   notionFetch('/pages/' + pageId, 'patch', { properties: properties });
+}
+
+// База «Асортимент» — та сама, з якої збирається сайт. ID не секретний:
+// він лежить відкритим у scripts/sync-notion.py.
+var NOTION_ASSORTMENT_DB = '379dec54c7e68022a9eee2b687a05d99';
+
+// Зменшує «Залишилось пляшок» після оплати. Чіпає лише ті вина, де поле
+// заповнене — для решти лічильника немає і рахувати нічого. Коли залишок
+// доходить до нуля, вино само стає «Немає в наявності»: інакше його
+// купуватимуть далі, поки хтось не гляне в таблицю.
+// Сайт побачить нову цифру після чергової синхронізації, тобто до години.
+function notionDecStock(items) {
+  (items || []).forEach(function (it) {
+    try {
+      const res = notionFetch('/databases/' + NOTION_ASSORTMENT_DB + '/query', 'post', {
+        filter: { property: 'Name', title: { equals: it.name } },
+      });
+      const page = res.results && res.results[0];
+      if (!page) return;
+      const prop = page.properties['Залишилось пляшок'];
+      const was = (prop && typeof prop.number === 'number') ? prop.number : null;
+      if (was === null) return;
+      const now = Math.max(0, was - it.qty);
+      const props = { 'Залишилось пляшок': { number: now } };
+      if (now === 0) props['Статус на сайті'] = { select: { name: 'Немає в наявності' } };
+      notionUpdate(page.id, props);
+    } catch (err) { /* одна позиція не вдалась — решта має відпрацювати */ }
+  });
+}
+
+// Перевірка руками: читає залишок, нічого не змінює. Якщо тут помилка
+// доступу — інтеграцію Notion не пустили в базу «Асортимент».
+function testStockRead() {
+  const res = notionFetch('/databases/' + NOTION_ASSORTMENT_DB + '/query', 'post', {
+    filter: { property: 'Name', title: { equals: 'Chardonnay' } },
+  });
+  if (res.object === 'error') { Logger.log('❌ ' + res.message); return; }
+  const page = res.results && res.results[0];
+  if (!page) { Logger.log('❌ Chardonnay у базі не знайдено.'); return; }
+  const prop = page.properties['Залишилось пляшок'];
+  Logger.log('✅ Залишилось пляшок: ' + (prop && prop.number));
 }
 
 // ─────────────────────────────────────────────────────────

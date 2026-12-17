@@ -124,6 +124,7 @@ def main():
         sale_price = field(pr, "Акційна ціна")
         stock = field(pr, "Статус на сайті")
         badges = field(pr, "Bage") or []
+        bottles_left = field(pr, "Залишилось пляшок")
 
         # ── Акція вмикається ЛИШЕ якщо виконані всі 3 умови ──
         #   1) чекбокс «Акція»  2) заповнена «Акційна ціна»  3) тег «Акція» в Bage
@@ -202,6 +203,9 @@ def main():
             "inStock": stock == "Є в наявності",
             "stockLabel": stock,
             "badges": badges,
+            # Порожнє поле означає «не рахуємо» — тоді лічильника на сайті
+            # немає. Нуль і менше — це вже розпродано, не «лишилось 0».
+            "bottlesLeft": bottles_left if (bottles_left and bottles_left > 0) else None,
             "sku": field(pr, "sku-art"),
             "liqpayId": field(pr, "LiqPay ID"),
             "barcode": field(pr, "Barcode"),

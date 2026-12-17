@@ -1,8 +1,46 @@
 [
   {
+    "name": "Chardonnay",
+    "slug": "chardonnay-2025",
+    "order": 1,
+    "type": "Вино",
+    "wineType": "Сухе біле вино",
+    "year": "2025",
+    "grape": "Шардоне 100%",
+    "color": "Світло-золотистий",
+    "alcohol": "12% об.",
+    "volume": "0,75 л.",
+    "serving": "+8…+12°С",
+    "origin": "Бесарабія (Одещина)",
+    "aroma": "жовте яблуко, жовта груша, айва, білий персик, абрикос, ананас, лайм, польові квіти і сухі трави",
+    "description": "Це вино зберігає настрій серпневого вечора в Ржищеві, коли денне тепло ще тримається в розігрітих яблуках, сухих польових травах. Із заходом сонця повітря наповнюється легким подихом вітру та свіжістю річок Леглич і Дніпро, а простір навколо розкривається м’якими, теплими ароматами. У цій гармонії тиші, тепла й вечірньої прохолоди народжується особлива мить для відпочинку, спокою та келиха вина",
+    "price": 1199,
+    "salePrice": null,
+    "onSale": false,
+    "inStock": true,
+    "stockLabel": "Є в наявності",
+    "badges": [
+      "Закінчується"
+    ],
+    "bottlesLeft": 20,
+    "sku": 18001,
+    "liqpayId": 27639556,
+    "barcode": 4820304180019,
+    "photo": "images/products/chardonnay-2025/transparent.png",
+    "photoFlat": false,
+    "photoWhite": "images/products/chardonnay-2025/white.png",
+    "photoTransparent": "images/products/chardonnay-2025/transparent.png",
+    "aiPhotos": [
+      "images/products/chardonnay-2025/ai-1.jpeg"
+    ],
+    "aromaPhotos": [
+      "images/products/chardonnay-2025/aroma-1.png"
+    ]
+  },
+  {
     "name": "Sauvignon Blanc",
     "slug": "sauvignon-blanc-2025",
-    "order": 3,
+    "order": 2,
     "type": "Вино",
     "wineType": "Сухе біле вино",
     "year": "2025",
@@ -41,7 +79,7 @@
   {
     "name": "Pinot Noir",
     "slug": "pinot-noir-2025",
-    "order": 4,
+    "order": 3,
     "type": "Вино",
     "wineType": "Сухе червоне вино",
     "year": "2025",
@@ -76,7 +114,7 @@
   {
     "name": "Merlot Oak-Aged",
     "slug": "merlot-oak-aged-2025",
-    "order": 5,
+    "order": 4,
     "type": "Вино",
     "wineType": "Сухе червоне, витримане вино",
     "year": "2025",
@@ -111,7 +149,7 @@
   {
     "name": "Pinot Noir Oak-Aged",
     "slug": "pinot-noir-oak-aged-2025",
-    "order": 6,
+    "order": 5,
     "type": "Вино",
     "wineType": "Сухе червоне, витримане вино",
     "year": "2025",
@@ -146,7 +184,7 @@
   {
     "name": "Трипільське Сонце",
     "slug": "trypilske-sonce-2025",
-    "order": 7,
+    "order": 6,
     "type": "Вино",
     "wineType": "Сухе бурштинове вино",
     "year": "2025",
@@ -184,7 +222,7 @@
   {
     "name": "Рожевий Обрій",
     "slug": "rozhevyi-obrii-2025",
-    "order": 8,
+    "order": 7,
     "type": "Вино",
     "wineType": "Сухе рожеве вино",
     "year": "2025",
@@ -217,44 +255,6 @@
     ],
     "aromaPhotos": [
       "images/products/rozhevyi-obrii-2025/aroma-1.png"
-    ]
-  },
-  {
-    "name": "Chardonnay",
-    "slug": "chardonnay-2025",
-    "order": 9,
-    "type": "Вино",
-    "wineType": "Сухе біле вино",
-    "year": "2025",
-    "grape": "Шардоне 100%",
-    "color": "Світло-золотистий",
-    "alcohol": "12% об.",
-    "volume": "0,75 л.",
-    "serving": "+8…+12°С",
-    "origin": "Бесарабія (Одещина)",
-    "aroma": "жовте яблуко, жовта груша, айва, білий персик, абрикос, ананас, лайм, польові квіти і сухі трави",
-    "description": "Це вино зберігає настрій серпневого вечора в Ржищеві, коли денне тепло ще тримається в розігрітих яблуках, сухих польових травах. Із заходом сонця повітря наповнюється легким подихом вітру та свіжістю річок Леглич і Дніпро, а простір навколо розкривається м’якими, теплими ароматами. У цій гармонії тиші, тепла й вечірньої прохолоди народжується особлива мить для відпочинку, спокою та келиха вина",
-    "price": 1199,
-    "salePrice": null,
-    "onSale": false,
-    "inStock": true,
-    "stockLabel": "Є в наявності",
-    "badges": [
-      "Закінчується"
-    ],
-    "bottlesLeft": 20,
-    "sku": 18001,
-    "liqpayId": 27639556,
-    "barcode": 4820304180019,
-    "photo": "images/products/chardonnay-2025/transparent.png",
-    "photoFlat": false,
-    "photoWhite": "images/products/chardonnay-2025/white.png",
-    "photoTransparent": "images/products/chardonnay-2025/transparent.png",
-    "aiPhotos": [
-      "images/products/chardonnay-2025/ai-1.jpeg"
-    ],
-    "aromaPhotos": [
-      "images/products/chardonnay-2025/aroma-1.png"
     ]
   }
 ]

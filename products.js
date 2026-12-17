@@ -1,5 +1,14 @@
 window.PRODUCTS = [
   {
+    "slug": "chardonnay-2025",
+    "name": "Chardonnay",
+    "price": 1199,
+    "photo": "/images/products/chardonnay-2025/transparent.png",
+    "inStock": true,
+    "liqpayId": 27639556,
+    "type": "Сухе біле вино"
+  },
+  {
     "slug": "sauvignon-blanc-2025",
     "name": "Sauvignon Blanc",
     "price": 584,
@@ -52,14 +61,5 @@ window.PRODUCTS = [
     "inStock": false,
     "liqpayId": 27639472,
     "type": "Сухе рожеве вино"
-  },
-  {
-    "slug": "chardonnay-2025",
-    "name": "Chardonnay",
-    "price": 1199,
-    "photo": "/images/products/chardonnay-2025/transparent.png",
-    "inStock": true,
-    "liqpayId": 27639556,
-    "type": "Сухе біле вино"
   }
 ];

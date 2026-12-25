@@ -17,12 +17,12 @@
     "price": 1199,
     "salePrice": null,
     "onSale": false,
-    "inStock": true,
-    "stockLabel": "Є в наявності",
+    "inStock": false,
+    "stockLabel": "Немає в наявності",
     "badges": [
-      "Закінчується"
+      "Розпродано"
     ],
-    "bottlesLeft": 2,
+    "bottlesLeft": null,
     "sku": 18001,
     "liqpayId": 27639556,
     "barcode": 4820304180019,
